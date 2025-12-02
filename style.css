@@ -1,0 +1,671 @@
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+	 The following reset styles are designed to "undo" the default styling your browsers try to create.
+*/
+
+
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+	box-sizing: border-box;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+* {
+	box-sizing: border-box;
+}
+
+/* end of reset */
+
+/* slightly enhanced, universal clearfix hack */
+.clearfix:after {
+     visibility: hidden;
+     display: block;
+     font-size: 0;
+     content: " ";
+     clear: both;
+     height: 0;
+     }
+.clearfix { display: inline-block; }
+/* start commented backslash hack \*/
+* html .clearfix { height: 1%; }
+.clearfix { display: block; }
+/* close commented backslash hack */
+
+/* the rule below is used to call in the serif font we are using on this page. */
+@font-face {
+    font-family: 'galaxie_copernicusbook';
+    src: url('../fonts/galaxiecopernicus-book-webfont.woff2') format('woff2'),
+         url('../fonts/galaxiecopernicus-book-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+/* ---------------- structure ---------------- */
+
+/* This rule gives the web page a white background */
+html {
+  background-color: white;
+}
+
+/* This rule sets the text copy typeface, weight, leading, etc. */
+body {
+	font-family: montserrat, sans-serif;
+	font-weight: 400;
+	font-style: normal;
+  font-size: 18px;
+  line-height: 1.5;
+	position: relative;
+}
+
+main {
+	width: 1000px;
+	margin: auto;
+	position: relative;
+}
+
+main p, main h4 {
+	width: 80%;
+	margin: auto;
+}
+
+/* The following four rules set the style for the reversed out text at the top. */
+div.shop{
+  width: 100%;
+  height: 50px;
+	text-align: center;
+	font-size: 12px;
+	vertical-align: middle;
+	animation-name: patagoniaColor;
+	animation-duration: 8s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+	animation-timing-function: ease; 
+}
+
+/* Change these colors to better reflect the brand identity of Patagonia, using hexidecimal values */
+@keyframes patagoniaColor {
+	from {
+		background: red;
+	}
+	to {
+		background: green;
+	}
+}
+
+div.shop a {
+	color: white;
+	font-weight: 700;
+	line-height: 50px;
+}
+
+div.shop a span {
+	margin-right: 10px;
+}
+
+/* ---------------- header ---------------- */
+
+/* The header is the white bar at the top (below the color bar) that stays in place at the top when you scroll the page, and which includes the site's navigation (though the links do not go anywhere.) */
+header {
+	width: 100%;
+	background-color: white;
+	height: 60px;
+	padding: 0 40px;
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+}
+
+header h1 {
+	width: 120px;
+	background-image: url(../images/patagonia-logo.svg);
+	background-repeat: no-repeat;
+	background-size: 100%;
+	height: 22px;
+	position: relative;
+	top: 19px;
+	margin: auto;
+}
+
+/* This rule hides the h1 type. You do this because you want to show the actual logo, which is an image file. You want to have the text available for blind readers who are having the page "read" to them by browser software. */
+header h1 span {
+	display: none;
+}
+
+header nav {
+	height: 60px;
+	width: 40%;
+	display: inline-block;
+	font-size: .8em;
+}
+
+header nav.left-nav {
+	float: left;
+	display: flex;
+}
+
+header nav.right-nav {
+	float: right;
+	display: flex;
+	flex-direction: row-reverse;
+	position: relative;
+	left: 10px;
+}
+
+header nav ul li {
+	float: left;
+	margin-right: 20px;
+	display: block;
+	line-height: 60px;
+}
+
+header nav ul li:last-child {
+	margin-right: 0;
+	margin-left: 0;
+}
+
+header nav.right-nav ul li {
+	width: 50px;
+	height: 50px;
+	margin-right: 0;
+	position: relative;
+	top: 6px;
+}
+
+header nav.right-nav ul li a {
+	font-size: 16px;
+	text-align: center;
+	display: block;
+	margin: auto;
+	position: relative;
+	top: 15px;
+	transition-duration: .125s;
+}
+
+header nav.right-nav ul li a:hover {
+	transform: scale(1.1,1.1);
+	transform-origin: 50% 50%;
+	text-decoration: none;
+}
+
+
+/* ---------------- sections ---------------- */
+
+/* The following three rules control the appearance of the headline, byline and deck at the top of the page . */
+section.headline {
+	text-align: center;
+	font-size: 1em;
+	margin: 120px auto;
+	width: 50%;
+}
+
+section.headline h1 {
+	font-family: 'galaxie_copernicusbook', serif;
+	font-weight: 400;
+	font-style: normal;
+  font-size: 3em;
+  line-height: 1.333;
+
+}
+
+section.headline p.byline {
+	font-family: montserrat, sans-serif;
+	font-weight: 800;
+	font-style: normal;
+	letter-spacing: -.015em;
+	margin: 20px auto;
+}
+
+section.more {
+	width: 100%;
+	color: white;
+	text-align: center;
+	background-color: black;
+	padding: 70px;
+	border-radius: 10px;
+	margin-top: 50px;
+}
+
+button {
+	width: 150px;
+	height: 50px;
+	border-radius: 25px;
+	background-color: white;
+	font-weight: 800;
+	outline: none;
+	border: none;
+	margin-top: 30px;
+}
+
+/* These rule control the social media icons at the bottom */
+
+div.social {
+	margin: 60px auto 30px auto;
+	width: 80%;
+	text-align: center;
+}
+
+div.social ul li {
+	width: 12.5%;
+	float: left;
+	margin-bottom: 30px;
+}
+
+div.social ul li a {
+	font-size: 24px;
+	width: 45px;
+	height: 45px;
+	border: 2px solid black;
+	border-radius: 50%;
+	text-align: center;
+	line-height: 45px;
+}
+
+div.social ul li a:hover {
+		text-decoration: none;
+}
+
+/* The credit div is at the bottom of the page, just above the footer. */
+
+div.credit {
+	width: 50%;
+	margin: 150px auto 180px auto;
+	text-align: center;
+}
+
+div.credit h4 {
+	width: 100%;
+}
+
+div.credit p{
+	font-size: .8em;
+	width: 100%;
+}
+
+div.credit p.author {
+	font-weight: 800;
+	margin: 4px 0 8px 0;
+	text-align: center;
+}
+
+/* This rule styles the footer at the bottom */
+footer {
+	text-align: center;
+	background-color: black;
+	padding: 30px;
+	color: white;
+}
+
+/* This rule reduces the size of the footer text. */
+footer p {
+	font-size: 12px;
+	font-weight: 800;
+	color: #cccccc;
+}
+
+
+/* -------------- typography ------------------ */
+
+/* This rule puts space between paragraphs. */
+main p {
+  margin-bottom: 36px;
+}
+
+/* Add your rule for the paragraph that has a class of "quote" here.*/
+
+
+/* This rule makes the source paragraph text smaller than the regular paragraph text. */
+p.source {
+	font-size: 12px;
+	color: #676767;
+}
+
+section.chart h4 {
+	margin-bottom: 10px;
+}
+
+section.chart p {
+	margin-bottom: 30px;
+}
+
+p.label {
+	font-weight: 800;
+}
+
+figcaption {
+	font-family: 'galaxie_copernicusbook', serif;
+	font-weight: 400;
+	font-style: normal;
+	color: #676767;
+	width: 50%;
+	margin: 10px 10%;
+	font-size: 16px;
+	line-height: 1.666;
+}
+
+/* This multiselector rule styles all the headings text. */
+h2,h3,h4,h5,h6 {
+  font-family: montserrat, sans-serif;
+  font-weight: 800;
+  font-style: normal;
+	line-height: 1;
+	margin-bottom: 9px;
+}
+
+/* The following rules set individual sizes and spacing for the headings. They add to rules for the multiple selector above, and would affect anything that would be parallel (like the h2 font-family rule) because these rules appear later in the code than the multiple selector. */
+h2 {
+	font-family: 'galaxie_copernicusbook', serif;
+	font-weight: 400;
+	font-style: normal;
+  font-size: 4em;
+}
+
+h3 {
+	font-size: 1.5em;
+	padding-top: 25px;
+}
+
+h4 {
+	font-size: 1.5em;
+	padding-top: 25px;
+}
+
+h5 {
+	font-weight: 700;
+	font-style: normal;
+	font-size: 1.5em;
+}
+
+/* This rule changes the color of the hyperlinks and removes the default underline. */
+a {
+	color: #100e1f;
+	text-decoration: none;
+}
+
+/* This rule changes the color when someone hovers their mouse over the hyperlinks. */
+a:hover {
+	color: #272635;
+	text-decoration: underline;
+}
+
+/* -------------- images ------------------ */
+
+figure.mainimage {
+	width: 100%;
+	margin-bottom: 60px;
+}
+
+img {
+	width: 100%;
+}
+
+main figure {
+	margin: 50px auto;
+}
+
+/* The following rule controls positioning of the charts and map on the HTML page. */
+section.chart {
+	margin: 50px auto;
+	position: relative;
+}
+
+/* This rule sizes the company's logo at the bottom. */
+footer img.logo {
+	width: 120px;
+}
+
+/* -------------- media queries ------------------ */
+
+/* These rules change the appearance of certain content based on the width of the viewport. This is known as responsive design. */
+
+/* Small phones */
+@media screen and (min-width: 480px) and (max-width: 599px) {
+	body {
+    font-size: 14px;
+  }
+
+  section.headline h1 {
+  	font-size: 2.75em;
+  }
+
+  figcaption {
+  	width: 100%;
+  	padding: 0 20px;
+  	margin: 10px 0;
+  }
+
+  main, section.headline {
+  	width: 100%;
+  	margin: 20px auto;
+  	padding: 20px;
+  	text-align: left;
+  }
+
+  main p, main h4 {
+  	width: 100%;
+  }
+
+  header nav {
+  	visibility: hidden;
+  }
+
+  div.credit {
+  	width: 85%;
+  }
+  div.social ul li {
+	width: 25%;
+	float: left;
+	margin-bottom: 30px;
+}
+}
+
+/* Most phones */
+@media screen and (min-width: 600px) and (max-width: 767px) {
+	body {
+		font-size: 16px;
+	}
+
+	section.headline h1 {
+  	font-size: 2.75em;
+  }
+
+  section.headline {
+  	width: 80%;
+  }
+
+  figcaption {
+  	width: 100%;
+  	padding: 0 20px;
+  	margin: 10px 0;
+  }
+
+  main {
+  	width: 100%;
+  	margin: 20px auto;
+  	padding: 20px;
+  }
+
+	main p, main h4 {
+  	width: 100%;
+  }
+
+  div.social ul li {
+	width: 25%;
+	float: left;
+	margin-bottom: 30px;
+}
+
+	header nav {
+  	visibility: hidden;
+  }
+}
+
+/* iPad */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  body {
+    font-size: 16px;
+  }
+
+  section.headline h1 {
+  	font-size: 2.75em;
+  }
+
+  section.headline {
+  	width: 80%;
+  }
+
+  main {
+  	width: 100%;
+  }
+
+  section.chart {
+  	width: 85%;
+  	margin:auto;
+  }
+
+  section.more {
+  	width: 85%;
+  	margin: 50px auto 0 auto;
+  }
+
+  main p, main h4 {
+  	width: 510px;
+  	margin: 0 auto 36px auto;
+  }
+
+  div.social {
+  	width: 85%;
+  }
+}
+
+/* Smaller laptops */
+@media screen and (min-width: 992px) and (max-width: 1200px) {
+  main {
+  	width: 800px;
+  	margin:auto;
+  }
+
+  main p, main h4 {
+  	width: 90%;
+  }
+
+  section.chart {
+  	width: 100%;
+  }
+}.shop {
+  background: linear-gradient(90deg, #003da7, #00a86b); /* blue → green gradient */
+  color: #ffffff;
+  text-align: center;
+  padding: 10px 0;
+}section.headline h1 {
+  color: #e63946;   /* bold red headline */
+}
+
+section.headline .byline {
+  color: #457b9d;   /* softer blue for metadata */
+}
+
+section.headline .deck {
+  color: #2a9d8f;   /* teal for the intro text */
+}header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+main p {
+  font-family: 'Open Sans', sans-serif;
+}/* Global font */
+body {
+  font-family: 'Open Sans', Arial, sans-serif;
+  color: #333;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}body {
+  font-family: 'Open Sans', Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+}/* Hero headline */
+section.headline h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;          /* bold */
+  font-size: 3.5em;          /* much larger */
+  color: #ffffff;            /* white text */
+  text-align: center;        /* centered */
+  margin: 40px 0 20px;       /* spacing above/below */
+  letter-spacing: 2px;       /* subtle spacing for impact */
+  text-transform: uppercase; /* optional: all caps */
+  background: linear-gradient(90deg, #003da7, #00a86b); /* gradient background */
+  padding: 20px;
+  border-radius: 8px;
+}section.headline .deck {
+  font-weight: bold !important;
+  color: #3a9cae;   /* vivid mint green */
+}section.headline .deck {
+  font-family: 'Raleway', sans-serif;
+  font-weight: bold !important;
+  color: #3a9cae;   /* medium teal */
+}section.more {
+  background-color: #3a9cae;   /* medium teal */
+  color: #ffffff;              /* white text for contrast */
+  padding: 30px;
+  text-align: center;
+  border-radius: 8px;          /* optional: soft corners */
+}.shop {
+  background: none !important;          /* remove any gradient/animation */
+  background-color: #3a9cae !important; /* solid orange-red background */
+  color: #ffffff !important;            /* white text */
+  text-align: center;
+  padding: 10px;
+}
+
+.shop a,
+.shop span {
+  color: #ffffff !important;            /* make link and span text white */
+  text-decoration: none;
+}
